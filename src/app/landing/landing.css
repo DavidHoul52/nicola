@@ -93,7 +93,12 @@
 }
 /* Links through to the full pages. */
 .lnd-about-text .btn,
-.lnd-therapy-col .btn {
+/* CBT and couples therapy links: side by side when they fit, wrapping onto
+   separate lines in a narrow column. */
+.lnd-therapy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
   margin-top: 0.75rem;
 }
 /* "Learn more about" label and a row of compact pill links under the About

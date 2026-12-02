@@ -2,12 +2,11 @@
   <div class="privacy-inner">
     <p class="privacy-back"><a routerLink="/">← Back to {{ site.name }}</a></p>
     <h1 class="privacy-title">Privacy Notice</h1>
-    <!-- TODO(client): date this notice was last updated. -->
-    <p class="privacy-updated"><strong>Last updated:</strong> To be confirmed</p>
+    <p class="privacy-updated"><strong>Last updated:</strong> 2 December 2026</p>
 
     <h2>Who I Am</h2>
     <p>
-      I am {{ site.fullname }}, a counsellor in private practice. I am committed to protecting
+      I am {{ site.fullname }}, a psychological therapist in private practice. I am committed to protecting
       your privacy and handling your personal information responsibly and in accordance with UK
       data protection law.
     </p>
@@ -61,8 +60,8 @@
     <p>I collect and use personal information to:</p>
     <ul>
       <li>Respond to enquiries</li>
-      <li>Arrange and provide counselling sessions</li>
-      <li>Maintain counselling records</li>
+      <li>Arrange and provide therapy sessions</li>
+      <li>Maintain therapy records</li>
       <li>Manage appointments and payments</li>
       <li>Comply with professional, ethical, legal, and insurance requirements</li>
       <li>Protect clients or others where safeguarding concerns arise</li>
@@ -71,14 +70,14 @@
     <h2>Lawful Basis for Processing</h2>
     <p>The lawful bases I rely upon are:</p>
     <ul>
-      <li>Performance of a contract (providing counselling services)</li>
+      <li>Performance of a contract (providing therapy services)</li>
       <li>Legitimate interests (running and administering my practice)</li>
       <li>Compliance with legal obligations</li>
       <li>Provision of health and wellbeing support (special category data)</li>
     </ul>
 
     <h2>Confidentiality</h2>
-    <p>Everything discussed in counselling is treated confidentially.</p>
+    <p>Everything discussed in therapy is treated confidentially.</p>
     <p>However, confidentiality may be broken where:</p>
     <ul>
       <li>There is a serious risk of harm to yourself or another person</li>
@@ -89,16 +88,19 @@
     <p>Where possible, I will discuss any disclosure with you first.</p>
 
     <h2>How Long Information Is Kept</h2>
-    <p>Enquiry information is normally retained for up to 12 months.</p>
     <p>
-      Client records are normally retained for 7 years after counselling ends (or longer where
+      Enquiry information is kept only for as long as necessary to resolve your enquiry, and no
+      longer than 12 months.
+    </p>
+    <p>
+      Client records are normally retained for 7 years after therapy ends (or longer where
       professional, insurance, or legal requirements make this necessary).
     </p>
     <p>Information is then securely deleted or destroyed.</p>
 
     <h2>How Your Information Is Stored</h2>
     <p>
-      Where online counselling sessions are provided, I use {{ site.onlinevideoplatform }}, a
+      Where online therapy sessions are provided, I use {{ site.onlinevideoplatform }}, a
       secure video consultation platform. Information necessary to facilitate online appointments
       may be processed through {{ site.onlinevideoplatform }}.
     </p>
@@ -115,17 +117,73 @@
       <li>Professional advisers, insurers, or legal representatives where required</li>
       <li>Safeguarding agencies where there is a risk of serious harm</li>
       <li>Law enforcement or regulatory bodies where required by law</li>
+      <li>
+        The service providers that host this website and deliver messages sent through its
+        enquiry form (see below)
+      </li>
     </ul>
 
-    <h2>Online Counselling</h2>
+    <h2>Website Hosting</h2>
     <p>
-      If you choose to attend counselling online, sessions are conducted using
+      This website is hosted by <a href="https://render.com/" rel="noopener">Render</a> (Render
+      Services, Inc.). When you visit, Render automatically receives technical information that
+      any web server needs to deliver a page, such as your IP address, browser type and the pages
+      requested. Render may keep this information in server logs for security and to keep the
+      service running. I do not use it to identify you. It is handled under
+      <a href="https://render.com/privacy" rel="noopener">Render’s privacy policy</a>, and may be
+      processed outside the UK.
+    </p>
+
+    <h2>The Website Enquiry Form</h2>
+    <p>
+      When you submit an enquiry through the contact form on this website, the information you
+      provide (your name, email address, subject and message) is processed on my behalf by
+      <a href="https://web3forms.com/" rel="noopener">Web3Forms</a> (operated by Web3Creative) to
+      deliver your message to my inbox.
+    </p>
+    <ul>
+      <li>
+        <strong>Lawful basis:</strong> I process this information under legitimate interests (to
+        respond to your enquiry), or to take steps at your request before entering into a
+        contract.
+      </li>
+      <li>
+        <strong>International transfers:</strong> Your submission is encrypted and processed on
+        cloud servers located in the European Union and the United States (via AWS and
+        Cloudflare), with administrative operations based in India. These transfers are
+        safeguarded using approved Standard Contractual Clauses (SCCs).
+      </li>
+      <li>
+        <strong>Retention:</strong> Form submissions are automatically deleted from Web3Forms’
+        servers after 7 days. I keep the resulting email correspondence in my inbox only for as
+        long as necessary to resolve your enquiry, and no longer than 12 months.
+      </li>
+    </ul>
+    <p>
+      To protect the form from spam, it uses
+      <a href="https://www.hcaptcha.com/" rel="noopener">hCaptcha</a>, provided by Intuition
+      Machines, Inc. hCaptcha only loads once you start filling in the form. To check that you are
+      a person rather than an automated program, it collects information about your device and
+      how you interact with the check, such as your IP address and browser details. This
+      information is handled under
+      <a href="https://www.hcaptcha.com/privacy" rel="noopener">hCaptcha’s privacy policy</a>.
+    </p>
+    <p>
+      hCaptcha may also process information outside the UK. Please keep the details in your
+      message brief. We can talk about your situation more fully once we are in touch. If you
+      would rather not use the form, you can email me directly at
+      <a [href]="'mailto:' + site.email">{{ site.email }}</a>.
+    </p>
+
+    <h2>Online Therapy</h2>
+    <p>
+      If you choose to attend therapy online, sessions are conducted using
       {{ site.onlinevideoplatform }}.
     </p>
     <p>
       While reasonable steps are taken to ensure confidentiality and security, no internet-based
       communication system can be guaranteed to be completely secure. By participating in online
-      counselling, you acknowledge and accept the inherent risks associated with electronic
+      therapy, you acknowledge and accept the inherent risks associated with electronic
       communication.
     </p>
     <p>
@@ -146,9 +204,20 @@
     </ul>
     <p>Requests relating to your data should be made using the contact details above.</p>
 
+    <!-- Keep in step with the site: if Google Analytics (index.html) or any other
+         tracking is added, this section must say so before it goes live. -->
     <h2>Cookies and Website Analytics</h2>
-    <p>This website may use essential cookies required for the operation of the site.</p>
-    <p>You can control cookies through your browser settings.</p>
+    <p>
+      This website does not set its own cookies and does not use analytics or advertising
+      tracking.
+    </p>
+    <p>
+      The only exception is the enquiry form. When you start filling it in, hCaptcha may store
+      cookies or similar data on your device. It uses these only to tell people apart from
+      automated programs and protect the form from spam. If you don’t use the form, hCaptcha is
+      not loaded.
+    </p>
+    <p>You can control or delete cookies through your browser settings.</p>
 
     <h2>Data Protection Complaints</h2>
     <p>

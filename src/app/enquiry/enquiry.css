@@ -42,6 +42,11 @@
 .enquiry-form-heading {
   margin-bottom: 2rem;
 }
+/* Guidance between the heading and the form; long text wraps within the column. */
+.enquiry-note {
+  margin-bottom: 1.75rem;
+  overflow-wrap: break-word;
+}
 
 /* -------- Enquiry form fields -------- */
 .field-group {

@@ -24,16 +24,6 @@
   color: var(--navy);
 }
 
-/* The hero lead is an h2 for the outline, but looks like the body-text lead:
-   body font, weight and line height, in the body text colour (or the
-   section's, if a theme is applied) rather than a heading colour. */
-.hch-lead {
-  font-family: var(--font-body);
-  font-weight: 400;
-  line-height: 1.65;
-  color: var(--section-text, inherit);
-}
-
 /* "How therapy works" uses the global .steps classes in src/styles.css. */
 
 /* Section bands beyond the shared cream-light / mist pair. */

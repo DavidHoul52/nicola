@@ -14,8 +14,16 @@ export const SITE = {
   tagline: 'Psychological Therapist',
   /** Credentials line shown under the name in the footer. Empty hides it. */
   credentials: 'BABCP-accredited psychological therapist',
-  /** Live site origin, no trailing slash. Used to build canonical links. */
+  /** Live site origin, no trailing slash. Used to build canonical and link-preview URLs. */
   origin: 'https://example.com',
+  /**
+   * Link-preview image (og:image) for WhatsApp, Facebook, LinkedIn, etc., as a
+   * path under public/, e.g. 'images/share.jpg'. 1200 × 630 JPG, ideally under
+   * 300 KB. Empty omits the image tags and falls back to a small text-only card.
+   */
+  shareImage: '',
+  /** Describes the share image for screen readers on the platforms that use it. */
+  shareImageAlt: '',
   email: 'NicolaAkhurst.Therapy@proton.me',
   /** Display form of the phone number. Empty hides it. */
   phone: '',

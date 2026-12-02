@@ -1,4 +1,12 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -57,6 +65,16 @@ export class Enquiry {
   private readonly captchaHost = viewChild<ElementRef<HTMLElement>>('captchaHost');
   private captchaWidgetId: string | null = null;
   private captchaPending: Promise<void> | null = null;
+
+  /** The thank-you message that replaces the form; focused when it appears. */
+  private readonly successMessage = viewChild<ElementRef<HTMLElement>>('successMessage');
+  private readonly injector = inject(Injector);
+
+  /**
+   * Validated controls in on-screen order. Each control's input has an id equal
+   * to its name, and its error message the id `<name>-error`.
+   */
+  private readonly validatedFields = ['firstName', 'email', 'subject', 'message'] as const;
 
   protected readonly enquiryForm: FormGroup;
 
@@ -121,9 +139,29 @@ export class Enquiry {
     return window.hcaptcha?.getResponse(this.captchaWidgetId) ?? '';
   }
 
+  /** Whether a field's error message is showing (drives aria-invalid / aria-describedby). */
+  protected showError(name: (typeof this.validatedFields)[number]): boolean {
+    const control = this.enquiryForm.get(name);
+    return !!control && control.touched && control.invalid;
+  }
+
+  /**
+   * Run `fn` once the pending change detection has updated the DOM, so a newly
+   * shown error message or success message exists before focus moves to it.
+   */
+  private afterRender(fn: () => void): void {
+    afterNextRender(fn, { injector: this.injector });
+  }
+
   protected submitEnquiry(): void {
     if (this.enquiryForm.invalid) {
       this.enquiryForm.markAllAsTouched();
+      // Move focus to the first problem so screen-reader users hear the field
+      // and, via aria-describedby, its error message.
+      const firstInvalid = this.validatedFields.find((name) => this.enquiryForm.get(name)?.invalid);
+      if (firstInvalid) {
+        this.afterRender(() => document.getElementById(firstInvalid)?.focus());
+      }
       return;
     }
 
@@ -164,6 +202,9 @@ export class Enquiry {
           this.enquirySubmitting.set(false);
           this.enquirySent.set(true);
           this.enquiryForm.reset();
+          // The form (and the Send button that had focus) is removed; move focus
+          // to the thank-you message so keyboard and screen-reader users land on it.
+          this.afterRender(() => this.successMessage()?.nativeElement.focus());
           // GA4 recommended lead event — mark this as a Key Event in the GA4
           // UI to count it as a conversion.
           gtagEvent('generate_lead', { form_subject: subject });

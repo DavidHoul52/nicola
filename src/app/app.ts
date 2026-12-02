@@ -68,6 +68,24 @@ const SEO_BY_PATH: Record<string, SeoEntry> = {
   },
 };
 
+/** Open Graph properties set on every page with an SEO_BY_PATH entry. */
+const OG_PROPERTIES = [
+  'og:type',
+  'og:site_name',
+  'og:locale',
+  'og:title',
+  'og:description',
+  'og:url',
+] as const;
+
+/** Open Graph properties set only when SITE.shareImage is configured. */
+const SHARE_IMAGE_PROPERTIES = [
+  'og:image',
+  'og:image:width',
+  'og:image:height',
+  'og:image:alt',
+] as const;
+
 interface NavLink {
   label: string;
   /** Router path. */
@@ -116,7 +134,12 @@ export class App {
       });
   }
 
-  /** Set <title>, meta description, and <link rel="canonical"> for the current route. */
+  /**
+   * Set <title>, meta description, <link rel="canonical"> and the link-preview
+   * (Open Graph / Twitter card) tags for the current route. Every route is
+   * prerendered, so these land in each page's static HTML, which is all that
+   * link-preview scrapers read (they don't run JavaScript).
+   */
   private applySeo(path: string): void {
     const entry = SEO_BY_PATH[path];
 
@@ -124,7 +147,9 @@ export class App {
     let link = head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
 
     if (!entry) {
+      // e.g. the 404 page: no canonical, and nothing worth previewing.
       link?.remove();
+      this.removeSocialTags();
       return;
     }
 
@@ -137,6 +162,50 @@ export class App {
       head.appendChild(link);
     }
     link.setAttribute('href', entry.canonical);
+
+    this.applySocialTags(entry);
+  }
+
+  /** Open Graph tags, read by WhatsApp, Facebook, LinkedIn, Slack and (as a fallback) X. */
+  private applySocialTags(entry: SeoEntry): void {
+    const og: Record<string, string> = {
+      'og:type': 'website',
+      'og:site_name': SITE.name,
+      'og:locale': 'en_GB',
+      'og:title': entry.title,
+      'og:description': entry.description,
+      // The canonical, so every variant of a URL (tracking parameters, the
+      // onrender.com address) previews and counts as the same page.
+      'og:url': entry.canonical,
+    };
+
+    if (SITE.shareImage) {
+      og['og:image'] = `${SITE.origin}/${SITE.shareImage}`;
+      og['og:image:width'] = '1200';
+      og['og:image:height'] = '630';
+      og['og:image:alt'] = SITE.shareImageAlt;
+    } else {
+      for (const property of SHARE_IMAGE_PROPERTIES) {
+        this.meta.removeTag(`property="${property}"`);
+      }
+    }
+
+    for (const [property, content] of Object.entries(og)) {
+      this.meta.updateTag({ property, content }, `property="${property}"`);
+    }
+
+    // X uses og:title/description/image; it only needs to know the card size.
+    this.meta.updateTag({
+      name: 'twitter:card',
+      content: SITE.shareImage ? 'summary_large_image' : 'summary',
+    });
+  }
+
+  private removeSocialTags(): void {
+    for (const property of [...OG_PROPERTIES, ...SHARE_IMAGE_PROPERTIES]) {
+      this.meta.removeTag(`property="${property}"`);
+    }
+    this.meta.removeTag('name="twitter:card"');
   }
 
   /** Header navigation, in display order. Each page also needs a route and an SEO_BY_PATH entry. */

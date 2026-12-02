@@ -20,11 +20,19 @@
       <h2 class="enquiry-form-heading">Make an enquiry</h2>
 
       @if (enquirySent()) {
-        <p class="form-success" role="status">
+        <!-- Focused on arrival (enquiry.ts) because the form it replaces held focus. -->
+        <p class="form-success" role="status" tabindex="-1" #successMessage>
           Thank you — your enquiry has been received. I’ll be in touch soon.
         </p>
       } @else {
+        <!-- Enquiries pass through third-party services (see the privacy notice),
+             so visitors are asked to keep clinical detail out of the form. -->
+        <p class="enquiry-note" id="enquiry-note">
+          Please share only general contact details and availability; we will discuss clinical or
+          personal details securely during our consultation.
+        </p>
         <form
+          aria-describedby="enquiry-note"
           [formGroup]="enquiryForm"
           (ngSubmit)="submitEnquiry()"
           (focusin)="prepareCaptcha()"
@@ -35,9 +43,16 @@
             <div class="field-row">
               <div class="field">
                 <label for="firstName">First Name <span class="req">(required)</span></label>
-                <input id="firstName" type="text" autocomplete="given-name" formControlName="firstName" />
-                @if (enquiryForm.get('firstName')?.touched && enquiryForm.get('firstName')?.invalid) {
-                  <small class="error">Please enter your first name.</small>
+                <input
+                  id="firstName"
+                  type="text"
+                  autocomplete="given-name"
+                  formControlName="firstName"
+                  [attr.aria-invalid]="showError('firstName') || null"
+                  [attr.aria-describedby]="showError('firstName') ? 'firstName-error' : null"
+                />
+                @if (showError('firstName')) {
+                  <small class="error" id="firstName-error">Please enter your first name.</small>
                 }
               </div>
               <div class="field">
@@ -49,38 +64,59 @@
 
           <div class="field">
             <label for="email">Email <span class="req">(required)</span></label>
-            <input id="email" type="email" autocomplete="email" formControlName="email" />
-            @if (enquiryForm.get('email')?.touched && enquiryForm.get('email')?.invalid) {
-              <small class="error">Please enter a valid email address.</small>
+            <input
+              id="email"
+              type="email"
+              autocomplete="email"
+              formControlName="email"
+              [attr.aria-invalid]="showError('email') || null"
+              [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+            />
+            @if (showError('email')) {
+              <small class="error" id="email-error">Please enter a valid email address.</small>
             }
           </div>
 
           <div class="field">
             <label for="subject">Subject <span class="req">(required)</span></label>
-            <input id="subject" type="text" formControlName="subject" />
-            @if (enquiryForm.get('subject')?.touched && enquiryForm.get('subject')?.invalid) {
-              <small class="error">Please enter a subject.</small>
+            <input
+              id="subject"
+              type="text"
+              formControlName="subject"
+              [attr.aria-invalid]="showError('subject') || null"
+              [attr.aria-describedby]="showError('subject') ? 'subject-error' : null"
+            />
+            @if (showError('subject')) {
+              <small class="error" id="subject-error">Please enter a subject.</small>
             }
           </div>
 
           <div class="field">
             <label for="message">Message <span class="req">(required)</span></label>
-            <textarea id="message" rows="4" formControlName="message"></textarea>
-            @if (enquiryForm.get('message')?.touched && enquiryForm.get('message')?.invalid) {
-              <small class="error">Please enter a message.</small>
+            <textarea
+              id="message"
+              rows="4"
+              formControlName="message"
+              [attr.aria-invalid]="showError('message') || null"
+              [attr.aria-describedby]="showError('message') ? 'message-error' : null"
+            ></textarea>
+            @if (showError('message')) {
+              <small class="error" id="message-error">Please enter a message.</small>
             }
           </div>
 
           <!-- hCaptcha renders into this host once the form is first touched -->
           <div class="captcha-field">
             <div #captchaHost></div>
+            <!-- Not tied to an input (the widget is a third-party iframe), so
+                 announced as alerts when they appear. -->
             @if (captchaError()) {
-              <small class="error">
+              <small class="error" role="alert">
                 Please complete the “I am human” check to send your enquiry.
               </small>
             }
             @if (captchaFailed()) {
-              <small class="error">
+              <small class="error" role="alert">
                 The spam check couldn’t load. Please email me directly using the address below.
               </small>
             }

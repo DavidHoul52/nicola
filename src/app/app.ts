@@ -181,8 +181,8 @@ export class App {
 
     if (SITE.shareImage) {
       og['og:image'] = `${SITE.origin}/${SITE.shareImage}`;
-      og['og:image:width'] = '1200';
-      og['og:image:height'] = '630';
+      og['og:image:width'] = String(SITE.shareImageWidth);
+      og['og:image:height'] = String(SITE.shareImageHeight);
       og['og:image:alt'] = SITE.shareImageAlt;
     } else {
       for (const property of SHARE_IMAGE_PROPERTIES) {

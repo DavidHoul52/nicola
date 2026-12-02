@@ -21,9 +21,12 @@ export const SITE = {
    * path under public/, e.g. 'images/share.jpg'. 1200 × 630 JPG, ideally under
    * 300 KB. Empty omits the image tags and falls back to a small text-only card.
    */
-  shareImage: '',
+  shareImage: 'images/nicola-orig-1.jpg',
+  /** The share image's real pixel size — must match the file. */
+  shareImageWidth: 1833,
+  shareImageHeight: 2048,
   /** Describes the share image for screen readers on the platforms that use it. */
-  shareImageAlt: '',
+  shareImageAlt: 'Nicola Akhurst, psychological therapist',
   email: 'NicolaAkhurst.Therapy@proton.me',
   /** Display form of the phone number. Empty hides it. */
   phone: '',

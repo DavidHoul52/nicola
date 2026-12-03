@@ -23,8 +23,8 @@ export const SITE = {
    */
   shareImage: 'images/nicola-orig-1.jpg',
   /** The share image's real pixel size — must match the file. */
-  shareImageWidth: 1833,
-  shareImageHeight: 2048,
+  shareImageWidth: 971,
+  shareImageHeight: 1085,
   /** Describes the share image for screen readers on the platforms that use it. */
   shareImageAlt: 'Nicola Akhurst, psychological therapist',
   email: 'NicolaAkhurst.Therapy@proton.me',

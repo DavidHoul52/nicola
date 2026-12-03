@@ -9,15 +9,9 @@ interface Fee {
   price: string;
 }
 
-/** Shown wherever a client detail has not been supplied yet. */
-const TBC = 'To be confirmed';
-
 /**
- * Fees and practicalities page, served at `/fees`.
- *
- * TODO(client): every "To be confirmed" value below and in the template (fees,
- * session lengths, location, payment, cancellation notice) needs
- * Nicola's real details before launch.
+ * Fees and practicalities page, served at `/fees`. The table rows come from
+ * `fees`; the 90-minute session fees and the practicalities are in the template.
  */
 @Component({
   selector: 'app-fees',
@@ -27,7 +21,6 @@ const TBC = 'To be confirmed';
 })
 export class Fees {
   protected readonly fees: Fee[] = [
-   
     { service: 'Individual CBT session', length: '60 minutes', price: '£85' },
     { service: 'Couples therapy session', length: '60 minutes', price: '£110' },
   ];

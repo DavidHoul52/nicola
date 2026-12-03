@@ -7,12 +7,8 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
  * content.
  *
  * Every route is prerendered so that every real URL exists as a file. Render
- * resolves /faq to faq/index.html only when no catch-all rewrite is configured
- * (a rewrite overrides anything but an exact file match), so render.yaml has
- * none, and unknown URLs get a genuine 404.
- *
- * /articles is prerendered too, but only its shell: the Sanity fetch runs in
- * afterNextRender, which never runs at build time, so the list still comes
- * fresh from Sanity in the browser.
+ * resolves /fees to fees/index.html only when no catch-all rewrite is
+ * configured (a rewrite overrides anything but an exact file match), so
+ * render.yaml has none, and unknown URLs get a genuine 404.
  */
 export const serverRoutes: ServerRoute[] = [{ path: '**', renderMode: RenderMode.Prerender }];

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: the central rings of the site's circles-and-lines artwork
+       (gold, teal, black), with the small red circle as an accent. Transparent
+       background; the gold ring keeps it visible on light and dark tab bars. -->
+  <circle cx="29" cy="36" r="27" fill="#D6BE87"/>
+  <circle cx="29" cy="36" r="18.5" fill="#5C9A8C"/>
+  <circle cx="29" cy="36" r="10.5" fill="#17140D"/>
+  <circle cx="56" cy="8" r="6.5" fill="#BF3A35" stroke="#17140D" stroke-width="1.5"/>
+</svg>
